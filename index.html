@@ -1,21 +1,99 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chimera Lite: play Android games with mouse and keyboard</title>
 <meta name="description" content="Play Android games with a mouse and keyboard. Download Chimera Lite and read how to set it up, step by step."><link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Saira+Extra+Condensed:wght@900&display=swap">
 <style>
-:root{--bg:#121318;--text:#ececf1;--dim:#a9abb7;--accent:#e0475a;--light:#3a3d4a;--spot:#ffc42d}
-*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--text);font:17px/1.5 system-ui,Roboto,"Segoe UI",sans-serif;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
-a{color:inherit;border-radius:8px}a:focus-visible{outline:3px solid var(--spot);outline-offset:3px}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font-weight:600}
-header a{background:var(--light);padding:10px 16px;text-decoration:none}
-main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
-img{width:112px;height:112px;border-radius:24px}h1{font-size:clamp(34px,6vw,52px);line-height:1.15;margin:18px 0 8px}main p{color:var(--dim);max-width:44ch}
-#get{background:var(--accent);font-size:21px;font-weight:700;padding:16px 44px;margin:30px 0 12px;text-decoration:none;border-radius:12px}
-main p+p{margin-top:22px}footer{color:var(--dim);font-size:14px;text-align:center;padding:18px}
+:root{color-scheme:dark;--ink:#1d0d3a;--deep:#130826;--violet:#2c1558;--sun:#ffb81f;--fire:#ff8a1f;--mint:#3df5c0;--hot:#ff2f62;--text:#f6efff;--dim:#c3b4e0}
+*{box-sizing:border-box;margin:0;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--deep);color:var(--text);font:500 17px/1.55 "Chakra Petch",system-ui,Roboto,sans-serif;overflow-x:clip}
+a{color:inherit}a:focus-visible{outline:3px solid var(--mint);outline-offset:4px}img{display:block;max-width:100%}
+h1,h2{font-family:"Saira Extra Condensed",Impact,"Arial Narrow",sans-serif;font-weight:900;text-transform:uppercase;line-height:.86}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:26px;height:64px;padding-left:max(5vw,16px);background:var(--deep);font-weight:700}
+header b{display:flex;align-items:center;gap:10px;margin-right:auto;font-size:19px}header img{height:38px}header a{text-decoration:none}
+header .doc{align-self:stretch;display:grid;place-items:center;padding:0 max(3vw,18px) 0 40px;background:var(--hot);color:#fff;clip-path:polygon(22px 0,100% 0,100% 100%,0 100%)}
+
+/* The poster */
+#top{position:relative;isolation:isolate;overflow:hidden;background:var(--sun);color:var(--ink);text-align:center;min-height:calc(100svh - 64px);display:grid;align-content:center;justify-items:center;padding:28px 16px 48px}
+#top>svg{position:absolute;z-index:-1;top:0;height:100%;width:34%;left:0}#top>svg+svg{left:auto;right:0;transform:scaleX(-1)}
+.pulse{stroke-dasharray:46 900;animation:run 5s linear infinite}.pulse.b{animation-delay:-2.4s}@keyframes run{from{stroke-dashoffset:946}to{stroke-dashoffset:0}}
+#lion{position:relative;width:clamp(190px,34svh,330px);aspect-ratio:1;display:grid;place-items:center}
+#lion i{position:absolute;inset:0;background:var(--ink);clip-path:polygon(50% 0,94% 25%,94% 75%,50% 100%,6% 75%,6% 25%)}
+#lion .m{background:var(--mint);transform:translate(-9%,5%) rotate(-7deg)}#lion .h{background:var(--hot);transform:translate(9%,-3%) rotate(6deg)}
+#lion img{position:relative;height:72%}
+h1{font-size:min(19.5vw,36svh,330px);letter-spacing:-.01em;margin-top:-.13em;position:relative;white-space:nowrap}
+#top p{font-weight:700;font-size:clamp(17px,2vw,22px);margin-top:14px}#top #ver{font-size:15px;margin-top:20px}
+#get{display:inline-block;margin-top:22px;background:var(--ink);color:#fff;font-size:26px;font-weight:700;line-height:1;padding:22px 66px;text-decoration:none;clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
+#get:hover{background:var(--hot)}
+
+/* The showcase */
+main{background:var(--deep) linear-gradient(var(--violet),var(--deep) 900px);padding:clamp(56px,8vw,110px) max(5vw,16px)}
+main>*{max-width:1240px;margin-inline:auto}main>h2{font-size:clamp(52px,9vw,120px);color:var(--sun)}main>p{font-size:19px;color:var(--dim);margin-block:14px 10px;max-width:58ch;margin-left:max(0px,calc(50% - 620px))}
+section{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;margin-top:clamp(56px,8vw,104px)}
+section:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}section:nth-of-type(even) figure{order:2}
+section h2{font-size:clamp(42px,5.4vw,72px);margin:0 0 14px}section p{color:var(--dim)}
+ul{list-style:none;padding:0;margin-top:20px;display:grid;gap:10px}section li{padding-left:28px;position:relative}
+section li::before{content:"";position:absolute;left:0;top:.42em;width:15px;height:11px;background:var(--mint);clip-path:polygon(30% 0,100% 0,70% 100%,0 100%)}
+.pro{display:inline-block;background:var(--mint);color:var(--ink);font-weight:700;font-size:14px;line-height:1;padding:7px 18px 7px 12px;margin-bottom:14px;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+figure{--c:30px;position:relative;margin:0;padding:3px;background:var(--fire);clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,var(--c) 100%,0 calc(100% - var(--c)))}
+figure::before{content:"";position:absolute;z-index:1;left:0;top:0;width:34%;height:11px;background:var(--fire);clip-path:polygon(0 0,100% 0,calc(100% - 11px) 100%,0 100%)}
+figure img{width:100%;height:auto;background:#1e2029;clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,var(--c) 100%,0 calc(100% - var(--c)))}
+
+/* Smaller things, then the end */
+#more{background:var(--mint);color:var(--ink);padding:clamp(44px,6vw,80px) max(5vw,16px)}#more>*{max-width:1240px;margin-inline:auto}
+#more h2{font-size:clamp(44px,6vw,84px)}#more ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:24px 44px;margin-top:28px}#more li{border-top:4px solid var(--ink);padding-top:12px}#more b{display:block;font-size:20px}
+footer{background:var(--sun);color:var(--ink);text-align:center;padding:clamp(44px,6vw,80px) 16px 26px}footer h2{font-size:clamp(48px,8vw,110px)}footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:26px 0 44px}
+footer nav a{background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:19px;padding:15px 32px;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}footer nav a:hover{background:var(--hot)}footer small{font-size:14px}
+@media(max-width:820px){section,section:nth-of-type(even){grid-template-columns:minmax(0,1fr)}section:nth-of-type(even) figure{order:0}figure{--c:20px}header{gap:14px}header .ft{display:none}.wire{display:none}#top>svg{width:calc(50% + 52px);left:-52px}#top>svg+svg{right:-52px}#lion{width:min(58vw,300px)}h1{font-size:22vw}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none;stroke-dasharray:none;opacity:0}html{scroll-behavior:auto}}
 </style></head><body>
-<header><span>Chimera Lite</span><a href="docs/">Documentation</a></header>
-<main><img src="icon.png" alt=""><h1>Chimera Lite</h1><p>Play Android games with a mouse and keyboard.</p>
-<a id="get" href="https://github.com/DeadEyeZJhin/Chemira/releases/latest">Download</a><p id="ver">For Android 11 or newer</p>
-<p>First time? <a href="docs/#get-file">See how to install and activate it</a>, step by step with pictures.</p></main>
-<footer>© 2026 All rights reserved. You may not copy, change, share or take apart this app.</footer>
+<header><b><img src="lion.webp" alt="">Chimera Lite</b><a class="ft" href="#features">Features</a><a class="doc" href="docs/">Documentation</a></header>
+
+<div id="top">
+<svg viewBox="0 0 440 760" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><defs><g id="side">
+<path fill="#ff8a1f" d="M0 0h230l-70 58H92L58 92v190l44 44v170l-44 44v130l52 52h120l38 38H0z"/>
+<path fill="#1d0d3a" d="M0 0h150l-42 34H70L34 70v196L0 300zM0 330l70 62v96L0 548zM0 580l34 34v66l46 46h90l34 34H0z"/>
+<g class="wire" fill="none" stroke="#1d0d3a" stroke-width="3"><path d="M112 112h110l54 54h150M112 132h96l34 34M250 150l28 28M264 142l28 28"/><path d="M112 660h140l46-46h128M150 684h120l46-46h60"/><path d="M84 330v160" stroke-width="7" stroke-dasharray="7 9"/></g>
+<g class="wire" fill="#1d0d3a"><path d="M418 158h22v16h-22zM418 606h22v16h-22zM300 84h64l-10 12h-64zM378 84h22l-10 12h-22zM190 716h80l-10 12h-80z"/></g>
+<g class="wire" fill="none" stroke="#fff" stroke-width="5"><path class="pulse" d="M112 112h110l54 54h150"/><path class="pulse b" d="M112 660h140l46-46h128"/></g></g></defs><use href="#side"/></svg>
+<svg viewBox="0 0 440 760" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><use href="#side"/></svg>
+<div id="lion"><i class="m"></i><i class="h"></i><i></i><img src="lion.webp" alt=""></div>
+<h1>Chimera Lite</h1>
+<p>Play Android games with a mouse and keyboard.</p>
+<a id="get" href="https://github.com/DeadEyeZJhin/Chemira/releases/latest">Download</a>
+<p id="ver">For Android 11 or newer</p>
+</div>
+
+<!--
+  PLACEHOLDER PICTURES, TEMPORARY.
+  Every picture in shots/ is only a stand-in, taken in our own test game (Visual Test).
+  Later: replace them with real in-game screenshots together with the app. Keep the file names, then run build.py.
+-->
+<main id="features">
+<h2>What it can do</h2><p>Your mouse aims, your keys tap, and the app does the hard parts. All of it is set up right on top of your game.</p>
+
+<section id="keys"><figure><!-- PLACEHOLDER, temporary: replace with a real in-game screenshot --><img src="shots/keys.webp" width="1200" height="853" alt="The key editor: round keys placed over a game" loading="lazy"></figure>
+<div><h2>Every key where you want it</h2><p>Drop a key on any button of your game and press the key you like. WASD moves, the mouse looks around.</p><ul><li>Tap, rapid tap, long press, swipe, scroll and more</li><li>Free look, zoom, grenade and bag buttons</li><li>Its own layouts for every game</li></ul></div></section>
+
+<section><figure><!-- PLACEHOLDER, temporary: replace with a real in-game screenshot --><img src="shots/recoil.webp" width="992" height="790" alt="The Recoil page with ten steps for one gun" loading="lazy"></figure>
+<div><span class="pro">Premium</span><h2>Recoil control</h2><p>Pulls your aim down while you shoot, so the gun stays on target.</p><ul><li>One preset for each gun, each with its own key</li><li>Set every part of the spray, up, down and sideways</li><li>Can switch by itself when you change guns</li></ul></div></section>
+
+<section><figure><!-- PLACEHOLDER, temporary: replace with a real in-game screenshot --><img src="shots/tune.webp" width="992" height="435" alt="The Auto-tune page with three types: Repeating, Random and Bullets" loading="lazy"></figure>
+<div><span class="pro">Premium</span><h2>Auto-tune</h2><p>Don't know the numbers? Spray at a wall a few times. It watches how the gun kicks and fills them in for you.</p><ul><li>For guns that kick the same way every time</li><li>For guns that kick differently every time</li><li>One tap to undo the last change</li></ul></div></section>
+
+<section><figure><!-- PLACEHOLDER, temporary: replace with a real in-game screenshot --><img src="shots/visual.webp" width="1100" height="495" alt="Visual finds the apple between other things and taps it" loading="lazy"></figure>
+<div><span class="pro">Premium</span><h2>Visual</h2><p>Show it a picture, a colour or a word. When that shows up on the screen, it taps for you.</p><ul><li>Tap the thing itself, or press another button</li><li>You choose which part of the screen it watches</li><li>See live what it sees</li></ul></div></section>
+
+<section><figure><!-- PLACEHOLDER, temporary: replace with a real in-game screenshot --><img src="shots/rhythm.webp" width="1400" height="875" alt="Rhythm playing a seven-lane song, with a combo of 22" loading="lazy"></figure>
+<div><span class="pro">Premium</span><h2>Rhythm</h2><p>Plays rhythm games and piano tiles by itself. Set it up in five steps, then press Play.</p><ul><li>Up to seven lanes, each with its own finger</li><li>Long notes, slides and flicks</li><li>Too early or too late? Tap a button to fix it</li></ul></div></section>
+
+<section><figure><!-- PLACEHOLDER, temporary: replace with a real in-game screenshot --><img src="shots/macro.webp" width="918" height="620" alt="The Macro page with a list of taps, holds, swipes and waits" loading="lazy"></figure>
+<div><span class="pro">Premium</span><h2>Macro</h2><p>A whole combo on one key. Record it while you play, or build it step by step.</p><ul><li>Taps, holds, swipes, waits and keys</li><li>Numbered dots show where each step taps</li><li>Play it once, a few times, or while you hold the key</li></ul></div></section>
+
+<section><figure><!-- PLACEHOLDER, temporary: replace with a real in-game screenshot --><img src="shots/crosshair.webp" width="918" height="990" alt="The Crosshair page with its styles, colours and sizes" loading="lazy"></figure>
+<div><h2>Your own crosshair</h2><p>Pick a shape, a colour and a size. It can move while you fire, so you feel every shot.</p><ul><li>Thirteen styles</li><li>Spread, spin, kick and shake</li><li>Works in every game you add</li></ul></div></section>
+</main>
+
+<div id="more"><h2>And it stays simple</h2><ul><li><b>No root, no PC</b>Self Activation runs on your phone alone.</li><li><b>Works offline</b>Internet once, for your key. Premium checks in once a day.</li><li><b>Phones and tablets</b>Any screen size, from Android 11 up.</li><li><b>Sound settings</b>Equalizer, bass boost and more loudness.</li></ul></div>
+<footer><h2>Ready to play?</h2><nav aria-label="Get started"><a href="#top">Download</a><a href="docs/#get-file">How to install it</a></nav><small>© 2026 All rights reserved. You may not copy, change, share or take apart this app.</small></footer>
 <script>
 // The button goes to the newest APK. No answer from GitHub: it opens the download page instead.
 fetch('https://api.github.com/repos/DeadEyeZJhin/Chemira/releases/latest').then(r=>r.json()).then(j=>{const f=j.assets.find(a=>a.name.endsWith('.apk'))
