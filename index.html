@@ -35,7 +35,7 @@ section li::before{content:"";position:absolute;left:0;top:.42em;width:15px;heig
 .pro{display:inline-block;background:var(--mint);color:var(--ink);font-weight:700;font-size:14px;line-height:1;padding:7px 18px 7px 12px;margin-bottom:14px;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%)}
 figure{--c:30px;position:relative;margin:0;padding:3px;background:var(--fire);clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,var(--c) 100%,0 calc(100% - var(--c)))}
 figure::before{content:"";position:absolute;z-index:1;left:0;top:0;width:34%;height:11px;background:var(--fire);clip-path:polygon(0 0,100% 0,calc(100% - 11px) 100%,0 100%)}
-figure img{width:100%;height:auto;background:#1e2029;clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,var(--c) 100%,0 calc(100% - var(--c)))}
+figure :is(img,video){display:block;width:100%;height:auto;background:#1e2029;clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,var(--c) 100%,0 calc(100% - var(--c)))}
 
 /* Smaller things, then the end */
 #more{background:var(--mint);color:var(--ink);padding:clamp(44px,6vw,80px) max(5vw,16px)}#more>*{max-width:1240px;margin-inline:auto}
@@ -64,13 +64,13 @@ footer nav a{background:var(--ink);color:#fff;text-decoration:none;font-weight:7
 
 <!--
   PLACEHOLDER PICTURES, TEMPORARY.
-  Every picture in shots/ is only a stand-in, taken in our own test game (Visual Test).
+  Every picture in shots/ but keys (Delta Force), rhythm (BanG Dream) and spray (PUBG) is only a stand-in, taken in our own test game (Visual Test).
   Later: replace them with real in-game screenshots together with the app. Keep the file names, then run build.py.
 -->
 <main id="features">
 <h2>What it can do</h2><p>Your mouse aims, your keys tap, and the app does the hard parts. All of it is set up right on top of your game.</p>
 
-<section id="keys"><figure><!-- PLACEHOLDER, temporary: replace with a real in-game screenshot --><img src="shots/keys.webp" width="1200" height="853" alt="The key editor: round keys placed over a game" loading="lazy"></figure>
+<section id="keys"><figure><video src="shots/keys.mp4" poster="shots/keys.webp" width="1280" height="576" autoplay muted loop playsinline aria-label="A shooting game played with a mouse and keyboard, every key shown on its button"></video></figure>
 <div><h2>Every key where you want it</h2><p>Drop a key on any button of your game and press the key you like. WASD moves, the mouse looks around.</p><ul><li>Tap, rapid tap, long press, swipe, scroll and more</li><li>Free look, zoom, grenade and bag buttons</li><li>Its own layouts for every game</li></ul></div></section>
 
 <section><figure><!-- PLACEHOLDER, temporary: replace with a real in-game screenshot --><img src="shots/recoil.webp" width="992" height="790" alt="The Recoil page with ten steps for one gun" loading="lazy"></figure>
@@ -79,10 +79,9 @@ footer nav a{background:var(--ink);color:#fff;text-decoration:none;font-weight:7
 <section><figure><!-- PLACEHOLDER, temporary: replace with a real in-game screenshot --><img src="shots/tune.webp" width="992" height="435" alt="The Auto-tune page with three types: Repeating, Random and Bullets" loading="lazy"></figure>
 <div><span class="pro">Premium</span><h2>Auto-tune</h2><p>Don't know the numbers? Spray at a wall a few times. It watches how the gun kicks and fills them in for you.</p><ul><li>For guns that kick the same way every time</li><li>For guns that kick differently every time</li><li>One tap to undo the last change</li></ul></div></section>
 
-<section><figure><!-- PLACEHOLDER, temporary: replace with a real in-game screenshot --><img src="shots/visual.webp" width="1100" height="495" alt="Visual finds the apple between other things and taps it" loading="lazy"></figure>
-<div><span class="pro">Premium</span><h2>Visual</h2><p>Show it a picture, a colour or a word. When that shows up on the screen, it taps for you.</p><ul><li>Tap the thing itself, or press another button</li><li>You choose which part of the screen it watches</li><li>See live what it sees</li></ul></div></section>
-
-<section><figure><!-- PLACEHOLDER, temporary: replace with a real in-game screenshot --><img src="shots/rhythm.webp" width="1400" height="875" alt="Rhythm playing a seven-lane song, with a combo of 22" loading="lazy"></figure>
+<section><figure><video src="shots/spray.mp4" poster="shots/spray.webp" width="1280" height="720" autoplay muted loop playsinline aria-label="An AK47 spray in a shooting game, with the red dot staying near the target's head"></video></figure>
+<div><span class="pro">Premium</span><h2>Hold the spray</h2><p>A long AK47 spray with Recoil control, at a target 36 m away.</p><ul><li>The red dot stays near the head</li><li>The gun list on screen shows which preset is on</li></ul></div></section>
+<section><figure><video src="shots/rhythm.mp4" poster="shots/rhythm.webp" width="1280" height="634" autoplay muted loop playsinline aria-label="Rhythm playing a level 30 song by itself, with a combo above 1,100"></video></figure>
 <div><span class="pro">Premium</span><h2>Rhythm</h2><p>Plays rhythm games and piano tiles by itself. Set it up in five steps, then press Play.</p><ul><li>Up to seven lanes, each with its own finger</li><li>Long notes, slides and flicks</li><li>Too early or too late? Tap a button to fix it</li></ul></div></section>
 
 <section><figure><!-- PLACEHOLDER, temporary: replace with a real in-game screenshot --><img src="shots/macro.webp" width="918" height="620" alt="The Macro page with a list of taps, holds, swipes and waits" loading="lazy"></figure>
@@ -95,6 +94,7 @@ footer nav a{background:var(--ink);color:#fff;text-decoration:none;font-weight:7
 <div id="more"><h2>And it stays simple</h2><ul><li><b>No root, no PC</b>Self Activation runs on your phone alone.</li><li><b>Works offline</b>Internet once, for your key. Premium checks in once a day.</li><li><b>Phones and tablets</b>Any screen size, from Android 11 up.</li><li><b>Sound settings</b>Equalizer, bass boost and more loudness.</li></ul></div>
 <footer><h2>Ready to play?</h2><nav aria-label="Get started"><a href="#top">Download</a><a href="docs/#get-file">How to install it</a></nav><small>© 2026 All rights reserved. You may not copy, change, share or take apart this app.</small></footer>
 <script>
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('video').forEach(v=>{v.autoplay=false;v.pause()});
 // The button goes to the newest APK. No answer from GitHub: it opens the download page instead.
 fetch('https://api.github.com/repos/DeadEyeZJhin/Chemira/releases/latest').then(r=>r.json()).then(j=>{const f=j.assets.find(a=>a.name.endsWith('.apk'))
 document.getElementById('get').href=f.browser_download_url;document.getElementById('ver').textContent='Version '+j.name+' · '+(f.size/1e6).toFixed(1)+' MB · for Android 11 or newer'}).catch(()=>{})
