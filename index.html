@@ -74,7 +74,7 @@ header{gap:8px}header b{font-size:17px;white-space:nowrap}header .doc{padding-le
 <h1>Chimera</h1>
 <p>Play Android games with a mouse and keyboard.</p>
 <div class="dl"><svg class="pw ring" viewBox="0 0 312 90" aria-hidden="true"><path d="M42 2H290V72L274 88H22V22z"/><path d="M22 45H6M290 45h16"/><path class="fil" d="M0 40h10v10H0zM302 40h10v10h-10z"/><path class="run loop" pathLength="100" d="M42 2H290V72L274 88H22V22z"/></svg>
-<a id="get" href="https://github.com/Chemira-Mapper/Chemira/releases/latest">Download</a>
+<a id="get">Downloads are paused</a>
 <p id="ver">For Android 11 or newer</p>
 <svg class="pw end" viewBox="0 0 300 40" aria-hidden="true"><path d="M8 6h70l22 22h100l22-22h70M34 18h32l18 18"/><path d="M266 18h-32l-18 18"/><path class="fil" d="M0 1h10v10H0zM290 1h10v10h-10zM118 10h28l-7 9h-28zM154 10h28l-7 9h-28z"/><path class="run" pathLength="100" d="M8 6h70l22 22h50"/><path class="run" pathLength="100" d="M292 6h-70l-22 22h-50"/></svg></div>
 </div>
@@ -112,7 +112,4 @@ header{gap:8px}header b{font-size:17px;white-space:nowrap}header .doc{padding-le
 <footer><h2>Ready to play?</h2><nav aria-label="Get started"><a href="#top">Download</a><a href="docs/#get-file">How to install it</a><a href="https://t.me/+ES5YjRpJIm8zYzFl" target="_blank" rel="noopener">Contact us on Telegram</a></nav><p>Want to buy a key, or need help? Message us on Telegram. Discord is coming soon.</p><small>© 2026 All rights reserved. You may not copy, change, share or take apart this app.</small></footer>
 <script>
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('video').forEach(v=>{v.autoplay=false;v.pause()});
-// The button goes to the newest APK. No answer from GitHub: it opens the download page instead.
-fetch('https://api.github.com/repos/Chemira-Mapper/Chemira/releases/latest').then(r=>r.json()).then(j=>{const f=j.assets.find(a=>a.name.endsWith('.apk'))
-document.getElementById('get').href=f.browser_download_url;document.getElementById('ver').textContent='Version '+j.name+' · '+(f.size/1e6).toFixed(1)+' MB · for Android 11 or newer'}).catch(()=>{})
 </script></body></html>
